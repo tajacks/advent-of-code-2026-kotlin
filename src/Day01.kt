@@ -5,7 +5,7 @@ fun main() {
     fun part2(input: List<String>): Int =
         idsByFrequency(input).take(3).product()
 
-    val input = readInput("Day01")
+    val input = readInputAsLines("Day01")
 
     part1(input).println()
     part2(input).println()
