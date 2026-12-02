@@ -1,29 +1,22 @@
 fun main() {
+    fun part1(input: List<String>): Int =
+        idsByFrequency(input).takeLast(3).product()
 
-    fun part1(input: List<String>): Int {
-        return input.map { it.toInt() }
-            .groupBy { it } // 42 to [42, 42, 42]
-            .mapValues { it.value.size }
-            .entries
-            .sortedByDescending { it.value }
-            .take(3)
-            .map { it.key }
-            .reduce { acc, i -> acc * i }
-    }
-
-    fun part2(input: List<String>): Int {
-        return input.map { it.toInt() }
-            .groupBy { it } // 42 to [42, 42, 42]
-            .mapValues { it.value.size }
-            .entries
-            .sortedBy { it.value }
-            .take(3)
-            .map { it.key }
-            .reduce { acc, i -> acc * i }
-    }
+    fun part2(input: List<String>): Int =
+        idsByFrequency(input).take(3).product()
 
     val input = readInput("Day01")
 
     part1(input).println()
     part2(input).println()
 }
+
+// Sorted list of IDs, least to most frequent
+private fun idsByFrequency(input: List<String>): List<Int> =
+    input.groupingBy { it.toInt() }
+        .eachCount()
+        .entries
+        .sortedBy { it.value }
+        .map { it.key }
+
+private fun List<Int>.product(): Int = reduce { acc, id -> acc * id }
