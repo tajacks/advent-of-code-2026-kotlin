@@ -44,15 +44,10 @@ private fun distance(from: Char, to: Char): Int {
 private fun travel(program: Iterable<Char>): Int =
     (listOf('r') + program).zipWithNext(::distance).sum()
 
-fun main() {
-
+object Day02 {
     fun part1(input: String): Int = travel(input.asIterable())
 
-    fun part2(input: String) =
+    fun part2(input: String): Int =
         travel(input.toList().sortedBy { (6 - WAYPOINTS.indexOf(it)) % 6 })
-
-    val input = readInput("Day02")
-    part1(input).println()
-    part2(input).println()
 }
 

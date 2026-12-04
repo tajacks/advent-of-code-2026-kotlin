@@ -1,14 +1,9 @@
-fun main() {
+object Day01 {
     fun part1(input: List<String>): Int =
         idsByFrequency(input).takeLast(3).product()
 
     fun part2(input: List<String>): Int =
         idsByFrequency(input).take(3).product()
-
-    val input = readInputAsLines("Day01")
-
-    part1(input).println()
-    part2(input).println()
 }
 
 // Sorted list of IDs, least to most frequent

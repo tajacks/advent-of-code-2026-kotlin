@@ -1,23 +1,28 @@
-import java.math.BigInteger
-import java.security.MessageDigest
-import kotlin.io.path.Path
-import kotlin.io.path.readText
+private fun normalizeResourceName(name: String): String =
+    if (name.endsWith(".txt")) name else "$name.txt"
+
+private fun resourceClassLoader(): ClassLoader =
+    Thread.currentThread().contextClassLoader ?: ClassLoader.getSystemClassLoader()
 
 /**
- * Reads lines from the given input txt file.
+ * Returns true if the given txt resource exists on the classpath.
  */
-fun readInputAsLines(name: String) = readInput(name).lines()
-
-fun readInput(name: String) = Path("src/$name.txt").readText().trim()
-
-/**
- * Converts string to md5 hash.
- */
-fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteArray()))
-    .toString(16)
-    .padStart(32, '0')
+fun resourceExists(name: String): Boolean =
+    resourceClassLoader().getResource(normalizeResourceName(name)) != null
 
 /**
- * The cleaner shorthand for printing output.
+ * Reads trimmed text from the given input txt resource.
  */
-fun Any?.println() = println(this)
+fun readInput(name: String): String {
+    val fileName = normalizeResourceName(name)
+    val stream = resourceClassLoader().getResourceAsStream(fileName)
+        ?: throw IllegalArgumentException(
+            "Resource '$fileName' not found on classpath (expected in resources/$fileName or testResources/$fileName)"
+        )
+    return stream.bufferedReader().use { it.readText() }.replace("\r\n", "\n").trim()
+}
+
+/**
+ * Reads lines from the given input txt resource.
+ */
+fun readInputAsLines(name: String): List<String> = readInput(name).lines()

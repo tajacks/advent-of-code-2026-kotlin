@@ -1,25 +1,25 @@
 # advent-of-code-2026-kotlin
 
-Welcome to the Advent of Code[^aoc] Kotlin project created by [tajacks][github] using the [Advent of Code Kotlin Template][template] delivered by JetBrains.
+Personal Kotlin solutions for [Advent of Code](https://adventofcode.com) 2026, run and verified with JUnit 5 via the Kotlin CLI (`./kotlin`).
 
-In this repository, tajacks is about to provide solutions for the puzzles using [Kotlin][kotlin] language.
+## Adding a new day
 
-If you're stuck with Kotlin-specific questions or anything related to this template, check out the following resources:
+1. Put the puzzle input in `resources/Day04.txt` (gitignored).
+2. Create `src/Day04.kt` (or use the `Advent of Code.kt` IntelliJ template):
+   ```kotlin
+   object Day04 {
+       fun part1(input: List<String>): Int = TODO()
+       fun part2(input: List<String>): Int = TODO()
+   }
+   ```
+3. Create `test/Day04Test.kt` (or use the `Advent of Code Test.kt` IntelliJ template) to test samples and run the puzzle input with `solve(...)`.
 
-- [Kotlin docs][docs]
-- [Kotlin Slack][slack]
-- Template [issue tracker][issues]
+## Running tests
 
+Run any `@Test` or test class from the IntelliJ gutter, or use the CLI:
 
-[^aoc]:
-    [Advent of Code][aoc] – An annual event of Christmas-oriented programming challenges started December 2015.
-    Every year since then, beginning on the first day of December, a programming puzzle is published every day for twenty-five days.
-    You can solve the puzzle and provide an answer using the language of your choice.
-
-[aoc]: https://adventofcode.com
-[docs]: https://kotlinlang.org/docs/home.html
-[github]: https://github.com/tajacks
-[issues]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template/issues
-[kotlin]: https://kotlinlang.org
-[slack]: https://surveys.jetbrains.com/s3/kotlin-slack-sign-up
-[template]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template
+```bash
+./kotlin test                                   # all tests
+./kotlin test --include-classes=Day02Test       # one day
+./kotlin test --include-test="Day02Test.part 1" # one test
+```

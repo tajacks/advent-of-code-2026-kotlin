@@ -1,5 +1,4 @@
-#set( $Code = "bar" )
-fun main() {
+object Day${Day} {
     fun part1(input: List<String>): Int {
         return input.size
     }
@@ -7,10 +6,4 @@ fun main() {
     fun part2(input: List<String>): Int {
         return input.size
     }
-
-    check(part1(listOf("...")) == 1)
-
-    val input = readInput("Day$Day")
-    part1(input).println()
-    part2(input).println()
 }
